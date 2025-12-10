@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MODELO DE PARCIAL 2025</title>
+
+  <!--IMPORTAMOS EL LINK Y EL SCRIP DE BOOTSTRAP-->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+
+  <style>
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+    }
+  </style>
+</head>
+
+<body class="">
+  <header>
+    <nav class="navbar fixed-top navbar-expand-lg navbar-static-top bg-body-tertiary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">Eventos</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+          aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <div class="container" style="margin-top: 70px">
+      <div class="card shadow-sm py-1">
+        <div class="card-body">
+          <form class="row g-2 align-items-center">
+            <div class="col-md-9">
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Buscar..."
+                id="filtro"
+              />
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+              <button type="button" class="btn btn-primary flex-grow-1"
+                onclick="recuperarEventos(document.getElementById('filtro').value)">
+                Filtrar
+              </button>
+
+              <button type="button" class="btn btn-secondary flex-grow-1"
+                onclick="limpiarFiltro()">
+                Limpiar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    
+      <!-- Botón para añadir un nuevo evento -->
+      <button class="btn btn-success my-3" onclick="mostrarFormulario()">Añadir Evento</button>
+    
+      <!-- Formulario para añadir un nuevo evento -->
+      <div id="formularioEvento" class="card shadow-sm py-3 px-3 d-none">
+        <h5>Añadir Nuevo Evento</h5>
+        <form id="formNuevoEvento">
+          <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input type="text" class="form-control" id="nombre" required />
+          </div>
+          <div class="mb-3">
+            <label for="lugar" class="form-label">Lugar</label>
+            <input type="text" class="form-control" id="lugar" required />
+          </div>
+          <div class="mb-3">
+            <label for="fecha" class="form-label">Fecha</label>
+            <input type="date" class="form-control" id="fecha" required />
+          </div>
+          <div class="mb-3">
+            <label for="enlace" class="form-label">Enlace</label>
+            <input type="text" class="form-control" id="enlace" />
+          </div>
+          <button type="button" class="btn btn-primary" onclick="añadirEvento()">Guardar</button>
+        </form>
+      </div>
+    
+      <!-- Tabla para mostrar los eventos -->
+      <table id="tabla-eventos" class="table table-striped container-xl mt-3">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Lugar</th>
+            <th>Fecha</th>
+            <th>Enlace</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="events"></tbody>
+      </table>
+      <div id="no-result" class="text-center mt-3" style="display:none; font-size:18px; color:#555;">
+        No se encontraron coincidencias.
+      </div>
+    </div>
+  </main>
+  <footer class="footer-dark bg-dark text-light py-3 text-center">
+    <span class="m-3 mb-3 mb-md-0 ">
+      © 2025 Alejo Salas</span>
+  </footer>
+  <script src="js/scripts.js"></script>
+</body>
+</html>
