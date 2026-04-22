@@ -10,7 +10,6 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// GET con filtro por NOMBRE (coincidencia parcial)
 app.get("/api/eventos", async (req, res) => {
   try {
     const { filtro } = req.query;
@@ -36,7 +35,7 @@ app.get("/api/eventos", async (req, res) => {
   }
 });
 
-// POST crear evento
+
 app.post("/api/eventos", async (req, res) => {
   try {
     const { nombre, lugar, fecha, enlace } = req.body;
