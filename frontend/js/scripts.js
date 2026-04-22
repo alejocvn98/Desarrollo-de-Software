@@ -1,7 +1,7 @@
 const API_URL = "http://localhost:3000/api/eventos";
 let eventoEditando = null;
 
-// Mostrar/ocultar el formulario
+
 function mostrarFormulario() {
   const formulario = document.getElementById("formularioEvento");
 
@@ -13,7 +13,7 @@ function mostrarFormulario() {
   formulario.classList.toggle("d-none");
 }
 
-// Añadir o editar evento
+
 async function añadirEvento() {
   const nombre = document.getElementById("nombre").value;
   const lugar = document.getElementById("lugar").value;
@@ -26,7 +26,7 @@ async function añadirEvento() {
     let response;
 
     if (eventoEditando) {
-      // EDITAR
+  
       response = await fetch(`${API_URL}/${eventoEditando}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
@@ -34,7 +34,7 @@ async function añadirEvento() {
       });
       eventoEditando = null;
     } else {
-      // CREAR
+
       response = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -56,7 +56,7 @@ async function añadirEvento() {
   }
 }
 
-// Recuperar eventos y mostrarlos
+
 async function recuperarEventos(filtro = "") {
   try {
     const url = filtro
@@ -109,7 +109,7 @@ async function recuperarEventos(filtro = "") {
   }
 }
 
-// Limpiar filtro
+
 function limpiarFiltro() {
   const input = document.getElementById("filtro");
   input.value = "";
@@ -117,12 +117,12 @@ function limpiarFiltro() {
   recuperarEventos();
 }
 
-// Cargar eventos al inicio
+
 document.addEventListener("DOMContentLoaded", () => {
   recuperarEventos();
 });
 
-// Eliminar
+
 async function eliminarEvento(id) {
   if (!confirm("¿Seguro que deseas eliminar este evento?")) return;
 
@@ -141,7 +141,7 @@ async function eliminarEvento(id) {
   }
 }
 
-// Editar
+
 async function editarEvento(id) {
   eventoEditando = id;
 
